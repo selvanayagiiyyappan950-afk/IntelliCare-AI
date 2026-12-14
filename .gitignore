@@ -5,3 +5,5 @@ __pycache__/
 *.code-workspace
 train.csv
 cleaned_train.csv
+.streamlit/secrets.toml
+backup doctor.txt
