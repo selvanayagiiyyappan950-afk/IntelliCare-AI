@@ -1,5 +1,5 @@
 # ==========================================
-# MEDICAL TRIAGE AI - COMPLETE STREAMLIT APP
+# INTELLICARE AI - COMPLETE STREAMLIT APP
 # (single file: theme + charts + app logic)
 # Requires: pip install streamlit pandas numpy joblib plotly
 # ==========================================
@@ -22,12 +22,21 @@ from supabase_client import get_admin_client
 
 
 # ==========================================
+# 0. PROJECT BRANDING (change the name only here)
+# ==========================================
+
+APP_NAME = "IntelliCare AI"
+APP_ICON = "🩺"
+APP_TAGLINE = "AI-powered triage, doctor management and clinical decision support"
+
+
+# ==========================================
 # 1. PAGE CONFIGURATION (must be first st call)
 # ==========================================
 
 st.set_page_config(
-    page_title="Medical Triage AI",
-    page_icon="🏥",
+    page_title=APP_NAME,
+    page_icon=APP_ICON,
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -666,8 +675,8 @@ def render_dashboard(client, banner_path=None):
 
     # ---------- hero ----------
     st.markdown(
-        f'<div class="hero"><h1>🏥 Medical Triage AI</h1>'
-        f'<p>AI-powered emergency triage and clinical decision support</p>'
+        f'<div class="hero"><h1>{APP_ICON} {APP_NAME}</h1>'
+        f'<p>{APP_TAGLINE}</p>'
         f'<span class="pill">📅 {datetime.now():%d %b %Y}</span>'
         f'<span class="pill">🚨 {critical} critical cases</span>'
         f'<span class="pill">👨‍⚕️ {available} doctors available</span>'
@@ -1909,7 +1918,7 @@ def show_analytics():
     st.download_button(
         "⬇️ Download CSV",
         data=export_df.to_csv(index=False).encode("utf-8"),
-        file_name="triage_analytics.csv",
+        file_name="intellicare_analytics.csv",
         mime="text/csv",
         use_container_width=True,
     )
@@ -2213,7 +2222,7 @@ def show_patient_assignments():
 # 11. MAIN NAVIGATION
 # ==========================================
 
-st.sidebar.title("🏥 Medical Triage AI")
+st.sidebar.title(f"{APP_ICON} {APP_NAME}")
 st.sidebar.caption("Clinical Decision Support System")
 st.sidebar.divider()
 
@@ -2238,7 +2247,7 @@ if admin_is_logged_in():
         st.rerun()
     st.sidebar.divider()
 
-st.sidebar.caption("Medical Triage AI | Academic Project")
+st.sidebar.caption(f"{APP_NAME} | Academic Project")
 
 
 # ==========================================
@@ -2273,9 +2282,9 @@ elif selected_page == "Admin Doctor Management":
 # 13. FOOTER
 # ==========================================
 
-st.markdown("""
+st.markdown(f"""
 <div class="footer-text">
-    Medical Triage AI | AI-Based Emergency Triage Prototype
+    {APP_NAME} | AI-Powered Smart Healthcare Platform
     <br>
     For academic demonstration only. Not for independent clinical decisions.
 </div>
